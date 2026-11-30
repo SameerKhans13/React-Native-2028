@@ -1,126 +1,51 @@
-
-import React, { useState } from 'react';
-
+import React from 'react';
 import {
   View,
-  Text as RNText,
+  Text,
   TextInput,
   StyleSheet,
-  Pressable,
-  Keyboard,
   ScrollView,
-  Alert,
 } from 'react-native';
-
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import CategoryCard from '@/components/CategoryCard';
-import { categories, type Category } from '@/data/categories';
-
-import {useRouter} from 'expo-router'
-
-
 export default function HomeScreen() {
-   const router = useRouter()
-
-
-  // Search state
-  const [searchQuery, setSearchQuery] = useState('');
-
-  // Clear search input
-  const clearSearch = () => {
-    setSearchQuery('');
-  };
-
-  // Handle category press
-  const handleCategoryPress = (category: Category) => {
-     router.push({
-        pathname : '/category/[id]',
-        params : {id : category.id}
-     })
-  }; 
-
   return (
     <SafeAreaView style={styles.container}>
-
-      {/* DELIVERY HEADER */}
+      {/* CAMPUS STORE HEADER */}
       <View style={styles.header}>
-
         <View style={styles.topRow}>
           <View style={styles.brandContainer}>
-            <RNText style={styles.brand}>
-              QUICKKART
-            </RNText>
-
-            <RNText style={styles.deliveryTime}>
-              Delivery in 10 minutes
-            </RNText>
+            <Text style={styles.appName}>CAMPUSSTORE</Text>
+            <Text style={styles.tagline}>Ready for your next class</Text>
           </View>
-
-          <View style={styles.profileIcon}>
-            <RNText style={styles.profileEmoji}>
-              👤
-            </RNText>
+          <View style={styles.badgeContainer}>
+            <Text style={styles.badgeEmoji}>🎓</Text>
           </View>
         </View>
 
+        {/* LOCATION ROW */}
         <View style={styles.locationRow}>
-          <RNText style={styles.locationIcon}>
-            📍
-          </RNText>
-
+          <Text style={styles.locationPin}>📍</Text>
           <View style={styles.locationDetails}>
-            <RNText style={styles.locationTitle}>
-              Home ▼
-            </RNText>
-
-            <RNText style={styles.address}>
-              Electronic City, Bengaluru
-            </RNText>
+            <Text style={styles.locationLabel}>Pickup Hub</Text>
+            <Text style={styles.locationAddress}>
+              North Campus • Student Center Hall
+            </Text>
           </View>
         </View>
       </View>
 
-      {/* SEARCH SECTION */}
+      {/* SEARCH SECTION (Uncontrolled in A1) */}
       <View style={styles.searchSection}>
-        <View style={styles.searchContainer}>
-
-          <RNText style={styles.searchIcon}>
-            🔍
-          </RNText>
-
+        <View style={styles.searchBar}>
+          <Text style={styles.searchIcon}>🔍</Text>
           <TextInput
             style={styles.searchInput}
-            placeholder="Search for milk, bread, fruits..."
-            placeholderTextColor="#9CA3AF"
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            autoCorrect={false}
-            autoCapitalize="none"
-            returnKeyType="search"
-            accessibilityLabel="Search products"
-            onSubmitEditing={() => Keyboard.dismiss()}
+            placeholder="Search notebooks, lab gear, dorm essentials..."
+            placeholderTextColor="#94A3B8"
+            editable={true}
           />
-
-          {searchQuery.length > 0 && (
-            <Pressable
-              onPress={clearSearch}
-              style={styles.clearButton}
-              accessibilityRole="button"
-              accessibilityLabel="Clear search"
-            >
-              <RNText style={styles.clearText}>
-                ✕
-              </RNText>
-            </Pressable>
-          )}
         </View>
-
-        {searchQuery.trim().length > 0 && (
-          <RNText style={styles.searchPreview}>
-            Searching for: {searchQuery}
-          </RNText>
-        )}
       </View>
 
       {/* SCROLLABLE MAIN CONTENT */}
@@ -128,34 +53,38 @@ export default function HomeScreen() {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
       >
-
-        {/* CATEGORY SECTION */}
+        {/* SHOP BY CATEGORY SECTION */}
         <View style={styles.categorySection}>
-
-          <RNText style={styles.sectionTitle}>
-            Shop by Category
-          </RNText>
-
-          <View style={styles.categoryGrid}>
-            {categories.map((category) => (
-              <View
-                key={category.id}
-                style={styles.categoryWrapper}
-              >
-                <CategoryCard
-                  category={category}
-                  onPress={handleCategoryPress}
-                />
-              </View>
-            ))}
-          </View>
-
+          <Text style={styles.sectionTitle}>Shop by Category</Text>
+          <Text style={styles.sectionSubtitle}>
+            Welcome to CampusStore! Explore student-curated essentials from
+            lecture notebooks and revision stationery to late-night dorm snacks,
+            study tech, and campus gear. Interactive category cards and quick
+            filtering will be unlocked in our upcoming milestone.
+          </Text>
         </View>
 
-      </ScrollView>
+        {/* CAMPUS HIGHLIGHTS BANNER */}
+        <View style={styles.highlightCard}>
+          <Text style={styles.highlightBadge}>CAMPUS PERKS</Text>
+          <Text style={styles.highlightTitle}>Student Discounts & Free Hub Pickup</Text>
+          <Text style={styles.highlightDescription}>
+            Order daily study essentials between classes. Pick up at the Student
+            Center Hub within minutes with your university ID card.
+          </Text>
+        </View>
 
+        {/* UPCOMING SECTIONS PREVIEW */}
+        <View style={styles.infoBox}>
+          <Text style={styles.infoTitle}>📋 Upcoming in Milestone 2</Text>
+          <Text style={styles.infoText}>
+            • Responsive search input with live query preview{'\n'}
+            • Interactive category grid (Stationery, Snacks, Tech, Hostel Gear){'\n'}
+            • Reusable CategoryCard components with touch feedback
+          </Text>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -163,158 +92,173 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F8FAFC',
   },
-
-  // DELIVERY HEADER
   header: {
-    backgroundColor: '#FACC15',
+    backgroundColor: '#1E293B',
     paddingHorizontal: 20,
     paddingTop: 16,
-    paddingBottom: 24,
+    paddingBottom: 20,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
   },
-
   topRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-
   brandContainer: {
     flex: 1,
   },
-
-  brand: {
-    fontSize: 14,
+  appName: {
+    fontSize: 22,
     fontWeight: '800',
-    letterSpacing: 1,
-    color: '#18181B',
+    letterSpacing: 1.2,
+    color: '#38BDF8',
   },
-
-  deliveryTime: {
-    fontSize: 23,
-    fontWeight: 'bold',
-    color: '#18181B',
-    marginTop: 4,
+  tagline: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#CBD5E1',
+    marginTop: 2,
   },
-
-  profileIcon: {
-    width: 45,
-    height: 45,
-    borderRadius: 25,
-    backgroundColor: '#FFFFFF',
+  badgeContainer: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#334155',
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 8,
+    marginLeft: 12,
   },
-
-  profileEmoji: {
-    fontSize: 24,
+  badgeEmoji: {
+    fontSize: 22,
   },
-
   locationRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 18,
+    marginTop: 16,
+    backgroundColor: '#334155',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 10,
   },
-
-  locationIcon: {
-    fontSize: 22,
+  locationPin: {
+    fontSize: 18,
     marginRight: 8,
   },
-
   locationDetails: {
     flex: 1,
   },
-
-  locationTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#18181B',
+  locationLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#94A3B8',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
-
-  address: {
+  locationAddress: {
     fontSize: 13,
-    color: '#3F3F46',
-    marginTop: 2,
+    fontWeight: '600',
+    color: '#F1F5F9',
+    marginTop: 1,
   },
-
-  // SEARCH SECTION
   searchSection: {
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 8,
   },
-
-  searchContainer: {
+  searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E2E8F0',
     borderRadius: 12,
     paddingHorizontal: 14,
-    height: 52,
+    height: 50,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
   },
-
   searchIcon: {
-    fontSize: 19,
+    fontSize: 18,
     marginRight: 10,
   },
-
   searchInput: {
     flex: 1,
-    fontSize: 15,
-    color: '#18181B',
+    fontSize: 14,
+    color: '#0F172A',
     paddingVertical: 0,
   },
-
-  clearButton: {
-    padding: 8,
-    marginLeft: 4,
-  },
-
-  clearText: {
-    fontSize: 16,
-    color: '#6B7280',
-  },
-
-  searchPreview: {
-    fontSize: 14,
-    color: '#6B7280',
-    marginTop: 12,
-  },
-
-  // SCROLL VIEW
   scrollView: {
     flex: 1,
   },
-
   scrollContent: {
-    paddingBottom: 30,
+    paddingBottom: 32,
   },
-
-  // CATEGORY SECTION
   categorySection: {
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 16,
   },
-
   sectionTitle: {
-    fontSize: 21,
-    fontWeight: 'bold',
-    color: '#18181B',
-    marginBottom: 18,
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 8,
   },
-
-  categoryGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    rowGap: 20,
+  sectionSubtitle: {
+    fontSize: 14,
+    lineHeight: 22,
+    color: '#475569',
   },
-
-  categoryWrapper: {
-    width: '33.3333%',
-    paddingHorizontal: 6,
+  highlightCard: {
+    marginHorizontal: 20,
+    marginTop: 20,
+    backgroundColor: '#EFF6FF',
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    borderRadius: 14,
+    padding: 16,
+  },
+  highlightBadge: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#1D4ED8',
+    letterSpacing: 0.8,
+    marginBottom: 6,
+  },
+  highlightTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1E3A8A',
+    marginBottom: 6,
+  },
+  highlightDescription: {
+    fontSize: 13,
+    lineHeight: 20,
+    color: '#3B82F6',
+  },
+  infoBox: {
+    marginHorizontal: 20,
+    marginTop: 20,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: 14,
+    padding: 16,
+  },
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#334155',
+    marginBottom: 8,
+  },
+  infoText: {
+    fontSize: 13,
+    lineHeight: 22,
+    color: '#64748B',
   },
 });
