@@ -35,4 +35,9 @@ export const categories: Category[] = [
     name: 'Campus Merch & Wear',
     image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400&q=80',
   },
+  {
+    id: 'dorm-furniture',
+    name: 'Dorm Furniture (Seasonal)',
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80',
+  },
 ];
