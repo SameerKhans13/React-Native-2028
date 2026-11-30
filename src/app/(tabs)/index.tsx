@@ -7,14 +7,16 @@ import {
   Pressable,
   Keyboard,
   ScrollView,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 
 import CategoryCard from '@/components/CategoryCard';
 import { categories, type Category } from '@/data/categories';
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   // Search state (controlled)
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -23,12 +25,12 @@ export default function HomeScreen() {
     setSearchQuery('');
   };
 
-  // Handle category press (Alert in A2, route will be added in A3)
+  // Handle category press (router.push to dynamic [id] route)
   const handleCategoryPress = (category: Category) => {
-    Alert.alert(
-      category.name,
-      `You selected ${category.name}! Category navigation will be enabled in Milestone 3.`
-    );
+    router.push({
+      pathname: '/category/[id]',
+      params: { id: category.id },
+    });
   };
 
   return (
