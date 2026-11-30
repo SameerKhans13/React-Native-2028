@@ -1,46 +1,38 @@
-
 export type Category = {
-    id: string;
-    name: string;
-    image: string;
-  };
-  
-  export const categories: Category[] = [
-    {
-      id: '1',
-      name: 'Dairy',
-      image:
-        'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300',
-    },
-    {
-      id: '2',
-      name: 'Fruits',
-      image:
-        'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=300',
-    },
-    {
-      id: '3',
-      name: 'Vegetables',
-      image:
-        'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300',
-    },
-    {
-      id: '4',
-      name: 'Bakery',
-      image:
-        'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300',
-    },
-    {
-      id: '5',
-      name: 'Snacks',
-      image:
-        'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300',
-    },
-    {
-      id: '6',
-      name: 'Beverages',
-      image:
-        'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300',
-    },
-  ];
-  
+  id: string;
+  name: string;
+  image: string;
+};
+
+export const categories: Category[] = [
+  {
+    id: 'stationery',
+    name: 'Stationery & Notebooks',
+    image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=400&q=80',
+  },
+  {
+    id: 'snacks',
+    name: 'Dorm Snacks & Sips',
+    image: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&q=80',
+  },
+  {
+    id: 'study-tech',
+    name: 'Study Tech & Cables',
+    image: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&q=80',
+  },
+  {
+    id: 'room-gear',
+    name: 'Hostel & Room Essentials',
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400&q=80',
+  },
+  {
+    id: 'lab-gear',
+    name: 'Lab & Drafting Tools',
+    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&q=80',
+  },
+  {
+    id: 'campus-merch',
+    name: 'Campus Merch & Wear',
+    image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400&q=80',
+  },
+];

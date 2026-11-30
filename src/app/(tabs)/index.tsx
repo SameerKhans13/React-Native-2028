@@ -1,14 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   TextInput,
   StyleSheet,
+  Pressable,
+  Keyboard,
   ScrollView,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import CategoryCard from '@/components/CategoryCard';
+import { categories, type Category } from '@/data/categories';
+
 export default function HomeScreen() {
+  // Search state (controlled)
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Clear search input
+  const clearSearch = () => {
+    setSearchQuery('');
+  };
+
+  // Handle category press (Alert in A2, route will be added in A3)
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert(
+      category.name,
+      `You selected ${category.name}! Category navigation will be enabled in Milestone 3.`
+    );
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       {/* CAMPUS STORE HEADER */}
@@ -35,7 +57,7 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      {/* SEARCH SECTION (Uncontrolled in A1) */}
+      {/* CONTROLLED SEARCH SECTION */}
       <View style={styles.searchSection}>
         <View style={styles.searchBar}>
           <Text style={styles.searchIcon}>🔍</Text>
@@ -43,9 +65,31 @@ export default function HomeScreen() {
             style={styles.searchInput}
             placeholder="Search notebooks, lab gear, dorm essentials..."
             placeholderTextColor="#94A3B8"
-            editable={true}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            autoCorrect={false}
+            autoCapitalize="none"
+            returnKeyType="search"
+            accessibilityLabel="Search campus products"
+            onSubmitEditing={() => Keyboard.dismiss()}
           />
+          {searchQuery.length > 0 && (
+            <Pressable
+              onPress={clearSearch}
+              style={styles.clearButton}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+            >
+              <Text style={styles.clearText}>✕</Text>
+            </Pressable>
+          )}
         </View>
+
+        {searchQuery.trim().length > 0 && (
+          <Text style={styles.searchPreview}>
+            Searching for: {searchQuery}
+          </Text>
+        )}
       </View>
 
       {/* SCROLLABLE MAIN CONTENT */}
@@ -53,16 +97,25 @@ export default function HomeScreen() {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         {/* SHOP BY CATEGORY SECTION */}
         <View style={styles.categorySection}>
           <Text style={styles.sectionTitle}>Shop by Category</Text>
           <Text style={styles.sectionSubtitle}>
-            Welcome to CampusStore! Explore student-curated essentials from
-            lecture notebooks and revision stationery to late-night dorm snacks,
-            study tech, and campus gear. Interactive category cards and quick
-            filtering will be unlocked in our upcoming milestone.
+            Browse essential categories curated for college living and study.
           </Text>
+
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <View key={category.id} style={styles.categoryWrapper}>
+                <CategoryCard
+                  category={category}
+                  onPress={handleCategoryPress}
+                />
+              </View>
+            ))}
+          </View>
         </View>
 
         {/* CAMPUS HIGHLIGHTS BANNER */}
@@ -72,16 +125,6 @@ export default function HomeScreen() {
           <Text style={styles.highlightDescription}>
             Order daily study essentials between classes. Pick up at the Student
             Center Hub within minutes with your university ID card.
-          </Text>
-        </View>
-
-        {/* UPCOMING SECTIONS PREVIEW */}
-        <View style={styles.infoBox}>
-          <Text style={styles.infoTitle}>📋 Upcoming in Milestone 2</Text>
-          <Text style={styles.infoText}>
-            • Responsive search input with live query preview{'\n'}
-            • Interactive category grid (Stationery, Snacks, Tech, Hostel Gear){'\n'}
-            • Reusable CategoryCard components with touch feedback
           </Text>
         </View>
       </ScrollView>
@@ -193,6 +236,22 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     paddingVertical: 0,
   },
+  clearButton: {
+    padding: 6,
+    marginLeft: 4,
+  },
+  clearText: {
+    fontSize: 15,
+    color: '#64748B',
+    fontWeight: '600',
+  },
+  searchPreview: {
+    fontSize: 13,
+    color: '#0284C7',
+    fontWeight: '500',
+    marginTop: 10,
+    marginLeft: 4,
+  },
   scrollView: {
     flex: 1,
   },
@@ -207,16 +266,26 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '700',
     color: '#0F172A',
-    marginBottom: 8,
+    marginBottom: 4,
   },
   sectionSubtitle: {
-    fontSize: 14,
-    lineHeight: 22,
-    color: '#475569',
+    fontSize: 13,
+    color: '#64748B',
+    marginBottom: 16,
+  },
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    rowGap: 14,
+    marginHorizontal: -6,
+  },
+  categoryWrapper: {
+    width: '33.3333%',
+    paddingHorizontal: 6,
   },
   highlightCard: {
     marginHorizontal: 20,
-    marginTop: 20,
+    marginTop: 24,
     backgroundColor: '#EFF6FF',
     borderWidth: 1,
     borderColor: '#BFDBFE',
@@ -240,25 +309,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 20,
     color: '#3B82F6',
-  },
-  infoBox: {
-    marginHorizontal: 20,
-    marginTop: 20,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 14,
-    padding: 16,
-  },
-  infoTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#334155',
-    marginBottom: 8,
-  },
-  infoText: {
-    fontSize: 13,
-    lineHeight: 22,
-    color: '#64748B',
   },
 });
