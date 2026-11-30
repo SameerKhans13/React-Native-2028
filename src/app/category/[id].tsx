@@ -3,19 +3,35 @@ import {
   StyleSheet,
   Text,
   View,
+  ScrollView,
   Pressable,
-  Image,
+  Alert,
 } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { categories } from '@/data/categories';
+import { products, type Product } from '@/data/products';
+import ProductCard from '@/components/ProductCard';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
 
   const category = categories.find((item) => item.id === id);
+
+  // Filter products by categoryId (A4 Requirement 5)
+  const categoryProducts = products.filter(
+    (product) => product.categoryId === id
+  );
+
+  // Handle ADD press with product-specific alert (A4 Requirement 6)
+  const handleAddProduct = (product: Product) => {
+    Alert.alert(
+      'Added to Cart (Preview)',
+      `${product.name} (₹${product.price}) has been selected!\n\nNote: Cart checkout and payment are coming in a future update.`
+    );
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
@@ -27,7 +43,7 @@ export default function CategoryScreen() {
       />
 
       {!category ? (
-        // Invalid category state (/category/999)
+        // Unknown category handling (A4 Requirement 7)
         <View style={styles.notFoundContainer}>
           <Text style={styles.notFoundEmoji}>🔍</Text>
           <Text style={styles.notFoundTitle}>Category not found</Text>
@@ -44,32 +60,31 @@ export default function CategoryScreen() {
           </Pressable>
         </View>
       ) : (
-        // Valid category content with Milestone 3 placeholder
-        <View style={styles.contentContainer}>
-          <View style={styles.headerCard}>
-            <View style={styles.categoryImageContainer}>
-              <Image
-                source={{ uri: category.image }}
-                style={styles.categoryImage}
-                resizeMode="cover"
-              />
-            </View>
-            <View style={styles.headerInfo}>
-              <Text style={styles.categoryBadge}>CAMPUS AISLE</Text>
-              <Text style={styles.categoryTitle}>{category.name}</Text>
-              <Text style={styles.categoryIdText}>Catalog ID: #{category.id}</Text>
-            </View>
-          </View>
-
-          <View style={styles.placeholderCard}>
-            <Text style={styles.placeholderIcon}>📦</Text>
-            <Text style={styles.placeholderTitle}>Products Coming Next</Text>
-            <Text style={styles.placeholderText}>
-              Verified campus essentials for {category.name} are being stocked.
-              Individual product models and cards will be unlocked in Milestone 4.
+        // Category screen rendering filtered ProductCards with ScrollView + map (A4 Requirement 5)
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.headerInfo}>
+            <Text style={styles.categoryBadge}>CAMPUS AISLE</Text>
+            <Text style={styles.categoryTitle}>{category.name}</Text>
+            <Text style={styles.productCount}>
+              {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'} available
             </Text>
           </View>
-        </View>
+
+          <View style={styles.productGrid}>
+            {categoryProducts.map((product) => (
+              <View key={product.id} style={styles.productWrapper}>
+                <ProductCard
+                  product={product}
+                  onAdd={handleAddProduct}
+                />
+              </View>
+            ))}
+          </View>
+        </ScrollView>
       )}
     </SafeAreaView>
   );
@@ -80,82 +95,43 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F8FAFC',
   },
-  contentContainer: {
-    padding: 20,
+  scrollView: {
     flex: 1,
   },
-  headerCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+  scrollContent: {
     padding: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
-    marginBottom: 20,
-  },
-  categoryImageContainer: {
-    width: 72,
-    height: 72,
-    borderRadius: 12,
-    overflow: 'hidden',
-    backgroundColor: '#F1F5F9',
-  },
-  categoryImage: {
-    width: '100%',
-    height: '100%',
+    paddingBottom: 32,
   },
   headerInfo: {
-    flex: 1,
-    marginLeft: 16,
+    marginBottom: 16,
+    paddingHorizontal: 4,
   },
   categoryBadge: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#0284C7',
     letterSpacing: 0.8,
   },
   categoryTitle: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
     color: '#0F172A',
     marginTop: 2,
   },
-  categoryIdText: {
-    fontSize: 12,
+  productCount: {
+    fontSize: 13,
     color: '#64748B',
     marginTop: 2,
   },
-  placeholderCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 28,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderStyle: 'dashed',
-    marginTop: 10,
+  productGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginHorizontal: -6,
+    rowGap: 14,
   },
-  placeholderIcon: {
-    fontSize: 48,
-    marginBottom: 12,
-  },
-  placeholderTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#1E293B',
-    marginBottom: 8,
-  },
-  placeholderText: {
-    fontSize: 14,
-    lineHeight: 22,
-    color: '#64748B',
-    textAlign: 'center',
+  productWrapper: {
+    width: '50%',
+    paddingHorizontal: 6,
   },
   notFoundContainer: {
     flex: 1,
